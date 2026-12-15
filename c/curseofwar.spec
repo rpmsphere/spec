@@ -29,7 +29,7 @@ and moving your armies.
 %autopatch -p1
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %make_build
 
 %install

@@ -29,8 +29,8 @@ sed -i 's|<linux/videodev.h>|"videodev.h"|' src/image_v4linput.h
 sed -i 's|retVal \* (Real)( 1.0 / retVal.num_elements() )|retVal|' src/fourier.tcc
 
 %build
-%cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_CXX_FLAGS="-std=gnu++14 -fPIE"
-sed -i 's|-isystem /usr/include ||' *-linux-build/src/CMakeFiles/mando.dir/flags.make
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_CXX_FLAGS="-std=gnu++14 -fPIE"
+#sed -i 's|-isystem /usr/include ||' *-linux-build/src/CMakeFiles/mando.dir/flags.make
 %cmake_build
 
 %install

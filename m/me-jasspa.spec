@@ -25,7 +25,7 @@ browser, and much more!
 sed -i 's|sys_errlist\[errno\]|strerror(errno)|' src/file.c src/fileio.c
 
 %build
-cmake .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %make_build
 
 %install

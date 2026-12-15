@@ -58,8 +58,8 @@ perl Makefile.PL INSTALLDIRS=vendor
 
 %files
 %doc README.md LICENSE Changes TODO
-%exclude %{_libdir}/perl5/perllocal.pod
-%{_libdir}/perl5/vendor_perl/auto/Sidef/.packlist
+%exclude /usr/lib64/perl5/perllocal.pod
+/usr/lib64/perl5/vendor_perl/auto/Sidef/.packlist
 %{perl_vendorlib}/*
 %{_mandir}/man?/*
 %{_bindir}/sidef

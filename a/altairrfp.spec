@@ -15,6 +15,7 @@ using it as a front panel.
 
 %prep
 %setup -q
+sed -i 's|-g|-g -Wno-implicit-function-declaration|' linux/Makefile
 
 %build
 make -C linux

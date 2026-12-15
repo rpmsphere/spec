@@ -72,6 +72,7 @@ This package contains the development files for %{name}
 sed -i "s|('desktop',|(|" viewer/data/meson.build
 
 %build
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-fPIE
 #configure \
 #       --disable-static \
 #       --enable-gst-plugin \
@@ -88,7 +89,7 @@ rm -fr %{buildroot}%{_prefix}/doc
 
 %files
 %{_bindir}/*
-#%{_datadir}/%{name}-*
+#{_datadir}/%{name}-*
 %{_datadir}/icons/hicolor/*/apps/*.png
 %{_datadir}/metainfo/*.appdata.xml
 %{_datadir}/applications/*.desktop

@@ -23,7 +23,7 @@ retrieved.
 %build
 %__make %{?_smp_flags} \
     CC="%__cc" \
-    OPTFLAGS="%{optflags}"
+    OPTFLAGS="%{optflags} -Wno-implicit-int -Wno-incompatible-pointer-types"
 
 %install
 %__rm -rf "$RPM_BUILD_ROOT"

@@ -30,7 +30,7 @@ A library on top of gtk to build applications.Package for Development
 sed -i '/add_target_gir/d' lib/CMakeLists.txt
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX=%{_prefix} .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_FLAGS="-Wno-int-conversion -Wno-return-mismatch -Wno-implicit-function-declaration" -DCMAKE_INSTALL_PREFIX=%{_prefix} .
 make
 
 %install

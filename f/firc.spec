@@ -18,7 +18,7 @@ learning curve as possible.
 
 %build
 export LDFLAGS=-Wl,--allow-multiple-definition
-export CFLAGS=${CFLAGS/-Werror=format-security/}
+export CFLAGS=${CFLAGS/-Werror=format-security/-Wno-implicit-int}
 make %{?_smp_mflags} DESTDIR=
 
 %install

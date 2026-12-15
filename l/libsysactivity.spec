@@ -30,7 +30,7 @@ sed -i 's|void strlcpy|size_t strlcpy|' src/Linux/utils.h src/Linux/utils.c
 
 %build
 export LDFLAGS=-Wl,--allow-multiple-definition
-%cmake 
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

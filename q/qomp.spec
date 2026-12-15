@@ -34,7 +34,7 @@ Qomp's main features:
 %setup -q -a 1 -a 2 -a 3 -a 4
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

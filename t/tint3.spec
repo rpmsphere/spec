@@ -35,7 +35,7 @@ sed -i '112,115d' src/theme_manager.cc
 sed -i 's|SIGSTKSZ|8192|' external_includes/catch.hpp
 
 %build
-%cmake -DCMAKE_BUILD_TYPE=Release
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release
 %cmake_build -j1
 
 %install

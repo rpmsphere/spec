@@ -17,7 +17,7 @@ Covariant Script is an open source, cross-platform programming language.
 %setup -q -n %{name}-master
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

@@ -43,7 +43,7 @@ to the configuration program.
 sed -i 's|-Wall|-Wall -fPIC -lX11|' CMakeLists.txt
 
 %build
-%cmake . -DENABLE_OPTIMIZATION=ON -DENABLE_DOC=OFF
+%cmake . -DENABLE_OPTIMIZATION=ON -DENABLE_DOC=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install
@@ -56,8 +56,8 @@ ln -fs liblivewallpaper-core.so.%{version} %{buildroot}%{_libdir}/liblivewallpap
 %files -f %{name}.lang
 /etc/xdg/autostart/livewallpaper-autostart.desktop
 %{_bindir}/livewallpaper
-#%{_bindir}/livewallpaper-autostart
-#%{_bindir}/lw-desktop-icons.default.sh
+#{_bindir}/livewallpaper-autostart
+#{_bindir}/lw-desktop-icons.default.sh
 %{_libdir}/livewallpaper/*
 %{_libdir}/liblivewallpaper-core.so.*
 %{_datadir}/applications/livewallpaper.desktop
@@ -70,12 +70,12 @@ ln -fs liblivewallpaper-core.so.%{version} %{buildroot}%{_libdir}/liblivewallpap
 %{_libdir}/liblivewallpaper-core.so
 %{_libdir}/pkgconfig/livewallpaper.pc
 %{_datadir}/cmake/Modules/*
-#%{_bindir}/lw-generate-schema
-#%{_datadir}/gtk-doc/html/
+#{_bindir}/lw-generate-schema
+#{_datadir}/gtk-doc/html/
 
 %files ui
 /etc/xdg/autostart/livewallpaper-indicator.desktop
-#%{_datadir}/appdata/livewallpaper-config.appdata.xml
+#{_datadir}/appdata/livewallpaper-config.appdata.xml
 %{_bindir}/livewallpaper-config
 %{_bindir}/livewallpaper-indicator
 %{_datadir}/applications/livewallpaper-config.desktop

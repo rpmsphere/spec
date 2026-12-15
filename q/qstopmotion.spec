@@ -32,7 +32,7 @@ formats such as mpeg or avi.
 sed -i 's|args != NULL|va_arg(args, const char *) != NULL|' src/technical/grabber/gphoto2/gpgrabber.cpp
 
 %build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_CXX_FLAGS=-Wno-format-security .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_CXX_FLAGS=-Wno-format-security .
 %make_build
 
 %install

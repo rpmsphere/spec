@@ -32,7 +32,7 @@ This package contains the development files required to compile programs that us
 
 %build
 export CXXFLAGS="-fpermissive -fPIC"
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

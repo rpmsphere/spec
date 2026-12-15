@@ -18,7 +18,8 @@ Required by pam_kwallet.
 %setup -q -n %{name}
 
 %build
-cmake .
+export CFLAGS=-Wno-implicit-function-declaration
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 make
 
 %install

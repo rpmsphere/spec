@@ -63,8 +63,8 @@ mv %{buildroot}/usr/etc %{buildroot}/etc
 %files server
 %config /etc/pam.d/rlogin
 %config /etc/pam.d/rsh
-%{_sbindir}/in.rlogind
-%{_sbindir}/in.rshd
+/usr/sbin/in.rlogind
+/usr/sbin/in.rshd
 %{_mandir}/man8/rlogind.8.gz
 %{_mandir}/man8/rshd.8.gz
 

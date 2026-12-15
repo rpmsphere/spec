@@ -26,7 +26,7 @@ sed -i '31i #include <array>' calendar/CalendarEventModel.h
 
 %build
 %define prefix /usr
-cmake -DCMAKE_INSTALL_PREFIX=%{prefix} -DUSE_QT5=1 .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=%{prefix} -DUSE_QT5=1 .
 make -j4
 
 %install

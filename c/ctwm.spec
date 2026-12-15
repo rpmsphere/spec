@@ -32,7 +32,7 @@ to use both, either or none of the above icon/pixmap formats.
 
 %build
 #cd build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

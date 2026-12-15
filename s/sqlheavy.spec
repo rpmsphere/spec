@@ -1,6 +1,5 @@
 %global __os_install_post %{nil}
 
-
 Name:           sqlheavy
 Version:        0.2.0git
 Release:        16.1
@@ -10,7 +9,7 @@ URL:            https://gitorious.org/sqlheavy
 Group:          System/Libraries
 Source0:        https://sqlheavy.googlecode.com/files/%{name}-master.tar.gz
 BuildRequires:  libtool
-BuildRequires:  vala-compat-devel vala-compat vala-compat-tools
+BuildRequires:  vala-devel
 BuildRequires:  glib2-devel
 BuildRequires:  sqlite-devel
 BuildRequires:  gtk3-devel

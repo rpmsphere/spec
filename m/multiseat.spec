@@ -39,7 +39,7 @@ sed -i "s|$RPM_BUILD_ROOT|/|" $RPM_BUILD_ROOT/usr/sbin/*
 %{_sysconfdir}/gdm/gdm.conf-custom
 %{_sysconfdir}/init.d/mdm
 %{_sysconfdir}/mdm
-%{_sbindir}/*
+/usr/sbin/*
 %{_datadir}/locale/*/LC_MESSAGES/mdm.mo
 %{_datadir}/mdm
 

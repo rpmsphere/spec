@@ -57,7 +57,7 @@ Header files and libraries for ooRexx.
 #configure --disable-static
 #sed -i -e 's,-O2,-std=gnu++11 -fpermissive,g' -e 's|-Werror=format-security||g' Makefile
 #make %{?_smp_mflags}
-%{cmake}
+%{cmake} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %{cmake_build}
 
 %install

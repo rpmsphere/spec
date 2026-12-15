@@ -32,6 +32,7 @@ BuildRequires: libjpeg-devel
 
 %build
 ./configure --prefix=/usr
+sed -i 's|-lm|-lm -lz -lfreetype|' Makefile
 make %{?_smp_mflags}
 
 %install

@@ -10,6 +10,7 @@ BuildRequires: cmake
 BuildRequires: pkgconfig(Qt5Core)
 BuildRequires: pkgconfig(Qt5Gui)
 BuildRequires: pkgconfig(Qt5Widgets)
+BuildRequires: qt6-qt5compat-devel
 Requires: nut
 
 %description
@@ -22,7 +23,7 @@ up NUT first.
 
 %build
 export CFLAGS="%{optflags} -pthread"
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

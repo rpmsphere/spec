@@ -18,7 +18,7 @@ Source6:        afterstep.desktop.xsessions
 Source7:        afterstep.desktop.wm-properties
 Source8:        afterstep.fedora.README
 Requires:       %{name}-libs 
-Obsoletes:      libAfterImage
+#Obsoletes:      libAfterImage
 BuildRequires:  libICE-devel libSM-devel libX11-devel
 
 %description
@@ -66,7 +66,7 @@ sed -i 's|png_ptr->io_ptr|png_get_io_ptr (png_ptr)|' libAfterImage/import.c
 for i in libAfterBase libAfterImage autoconf ; do
 cp -f /usr/share/automake-*/config.guess $i/
 done
-export CC="gcc -Wl,--allow-multiple-definition"
+export CC="gcc -Wl,--allow-multiple-definition -Wno-incompatible-pointer-types -Wno-implicit-function-declaration"
 export LDFLAGS=-Wl,--allow-multiple-definition
 CFLAGS=$RPM_OPT_FLAGS \
 ./configure \
@@ -90,10 +90,11 @@ mkdir -p $RPM_BUILD_ROOT%{_datadir}/gnome/wm-properties $RPM_BUILD_ROOT%{_libdir
 
 make DESTDIR=$RPM_BUILD_ROOT LDCONFIG=/bin/true install
 rm -f $RPM_BUILD_ROOT%{_bindir}/{sessreg,xpmroot}
-for f in libASGTK libAfter{Base,Conf,Image,Step}; do
-   rm %{buildroot}/usr/lib/$f.so*
-   cp -a $f/$f.so* %{buildroot}%{_libdir}
-done
+#for f in libASGTK libAfter{Base,Conf,Image,Step}; do
+#   rm %{buildroot}/usr/lib/$f.so*
+#   cp -a $f/$f.so* %{buildroot}%{_libdir}
+#done
+mv %{buildroot}/usr/lib/* %{buildroot}/usr/lib64/
 
 mkdir -p %{buildroot}%{_datadir}/xsessions
 install -m 0644 %{SOURCE6} %{buildroot}%{_datadir}/xsessions/%{name}.desktop
@@ -113,16 +114,8 @@ install -m 0644 %{SOURCE6} %{buildroot}%{_datadir}/xsessions/%{name}.desktop
 %{_libdir}/lib*.so*
 
 %files devel
-%dir %{_includedir}/libAfterBase
-%dir %{_includedir}/libAfterConf
-%dir %{_includedir}/libAfterImage
-%dir %{_includedir}/libAfterStep
-%dir %{_includedir}/libASGTK
-%{_includedir}/libAfterBase/*
-%{_includedir}/libAfterConf/*
-%{_includedir}/libAfterImage/*
-%{_includedir}/libAfterStep/*
-%{_includedir}/libASGTK/*
+%{_includedir}/libAfter*
+#{_includedir}/libASGTK/*
 #{_mandir}/man3/*
 #doc src/ASDocGen/html/API/*html
 

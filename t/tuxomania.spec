@@ -28,12 +28,14 @@ Authors:
 %patch 0 -p1
 %patch 1
 dos2unix doc/README-SDL*.txt
+sed -i 's|-DCMAKE_INSTALL_PREFIX=|-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=|' Makefile
 
 %build
-make PREFIX="%{_prefix}" DATA_PATH="%{_datadir}/%{name}"
+make PREFIX=/usr DATA_PATH="%{_datadir}/%{name}"
 
 %install
-make PREFIX="%{_prefix}" DESTDIR="%{buildroot}" install
+make PREFIX=/usr DESTDIR="%{buildroot}" install
+mv %{buildroot}/usr/local/* %{buildroot}/usr
 # Use shared Vera font instead of the bundled one
 ln -sf %{_datadir}/fonts/bitstream-vera/Vera.ttf %{buildroot}/%{_datadir}/%{name}/fonts/
 mv %{buildroot}/%{_datadir}/doc/packages/%{name} %{buildroot}/%{_datadir}/doc/%{name}-%{version}

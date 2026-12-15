@@ -29,7 +29,7 @@ password.
 #    QMAKE_CXXFLAGS+="%{optflags}" \
 #    QMAKE_STRIP=""
 #export LDFLAGS="-lQtCore"
-%cmake -DUseQt5=1
+%cmake -DUseQt5=1 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

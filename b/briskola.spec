@@ -37,7 +37,7 @@ E' in classico gioco di carte, sicuramente uno dei più popolarim grazie alla se
 
 %build
 #cmake --build build .
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

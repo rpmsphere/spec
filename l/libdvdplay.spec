@@ -1,3 +1,5 @@
+%undefine _debugsource_packages
+
 Name:          libdvdplay
 Version:       1.0.1
 Release:       5.1
@@ -28,6 +30,7 @@ programs that use libdvdplay.
 %setup -q
 
 %build
+export CFLAGS=-Wno-implicit-function-declaration
 %configure
 make
 

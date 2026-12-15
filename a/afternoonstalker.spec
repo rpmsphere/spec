@@ -9,9 +9,10 @@ Source0:                %{name}-%{version}.tar.gz
 BuildRequires:          desktop-file-utils
 BuildRequires:          gcc-c++
 BuildRequires:          libtool
-BuildRequires:          SDL-devel
-BuildRequires:          SDL_image-devel
-BuildRequires:          SDL_mixer-devel
+BuildRequires:          SDL2-devel
+BuildRequires:          SDL2_image-devel
+BuildRequires:          SDL2_mixer-devel
+BuildRequires:          SDL2_gfx-devel
 BuildRequires:          flatzebra-devel
 
 %description

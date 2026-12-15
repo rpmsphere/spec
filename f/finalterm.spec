@@ -8,7 +8,7 @@ URL:            https://finalterm.org/
 Source0:        %{name}-master.zip
 BuildRequires:  cmake gcc-c++ libstdc++-devel libgee-devel gnome-common gtk-doc gtk3-devel libmx-devel
 BuildRequires:  clutter-gtk-devel keybinder-devel intltool
-BuildRequires:  vala-compat-devel vala-compat vala-compat-tools
+BuildRequires:  vala-devel
 BuildRequires:  keybinder3-devel w3m
 
 %description
@@ -25,7 +25,8 @@ cp data/%{name}.desktop.in data/%{name}.desktop
 sed -i 's|menu, out x, out y|menu, ref x, ref y|' src/TerminalView.vala
 
 %build
-%cmake .
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-fPIE
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %cmake_build
 
 %install

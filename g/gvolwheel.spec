@@ -19,7 +19,7 @@ desktops (Openbox,IceWM,XFCE etc).
 %setup -q
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
+export CFLAGS="-Wno-incompatible-pointer-types -Wno-implicit-function-declaration" LDFLAGS=-Wl,--allow-multiple-definition
 ./autogen.sh
 %configure
 make

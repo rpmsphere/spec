@@ -10,7 +10,7 @@ Source0:        https://codeload.github.com/Schneegans/Gnome-Pie/tar.gz/v%{versi
 BuildRequires:  vala-devel
 BuildRequires:  bamf-devel
 BuildRequires:  pkgconfig(libwnck-3.0)
-BuildRequires:  pkgconfig(gee-1.0)
+BuildRequires:  libgee-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  gtk3-devel
 BuildRequires:  cmake
@@ -37,7 +37,7 @@ sed -i 's|public Action|Action|' src/actions/action.vala
 %build
 #cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_LDFLAGS=-lgthread
 #make CFLAGS='%{optflags}' %{?_smp_mflags}
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %cmake_build
 
 %install

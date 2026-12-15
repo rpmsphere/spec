@@ -19,7 +19,7 @@ A simple Logo Language Interpreter inspired by UCB Logo.
 %setup -q -n %{name}-master
 
 %build
-cmake -DWITH_TESTS=OFF
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DWITH_TESTS=OFF
 %make_build
 
 %install

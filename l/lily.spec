@@ -16,7 +16,7 @@ Lily is a programming language focused on expressiveness and type safety.
 %setup -q
 
 %build
-cmake . -DCMAKE_INSTALL_PREFIX=/usr
+cmake . -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 make
 
 %install

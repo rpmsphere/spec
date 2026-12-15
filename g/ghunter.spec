@@ -21,7 +21,8 @@ A set of picture-watching program intended to read comic books.
 
 %build
 export CFLAGS=${CFLAGS/-Werror=format-security/}
-cmake -DCMAKE_INSTALL_PREFIX=/usr .
+export CFLAGS+=-Wno-implicit-function-declaration
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr .
 make
 
 %install

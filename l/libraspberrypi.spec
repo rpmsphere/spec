@@ -23,7 +23,7 @@ Development files for %{name}.
 
 %prep
 %setup -q -n userland
-sed -i 's|make -j|make -i -j|' buildme
+sed -i -e 's|make -j|make -i -j|' -e 's|cmake|cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5|' buildme
 
 %build
 ./buildme --native

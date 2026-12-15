@@ -18,7 +18,7 @@ A project to create useful and beautiful panel in Qt.
 sed -i '/XCB/d' CMakeLists.txt
 
 %build
-cmake . -DCMAKE_INSTALL_PREFIX=/usr -DXCB_XCB_LIBRARIES="-lxcb -lxcb-icccm"
+cmake . -DCMAKE_INSTALL_PREFIX=/usr -DXCB_XCB_LIBRARIES="-lxcb -lxcb-icccm" -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 make
 
 %install

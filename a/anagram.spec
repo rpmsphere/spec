@@ -19,7 +19,7 @@ anything.
 %patch 0 -p1
 
 %build
-gcc %{optflags} -o anagram anagram.c
+gcc %{optflags} -Wno-implicit-int -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -o anagram anagram.c
 
 %install
 %{__rm} -rf $RPM_BUILD_ROOT

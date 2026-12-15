@@ -28,10 +28,10 @@ sed -i -e 's|share/games|share|' -e 's|games)|bin)|' CMakeLists.txt
 #pushd i18n
 #./%{name}_levels_i18n.sh
 #popd
-%cmake -DWITH_DOCS=OFF \
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DWITH_DOCS=OFF \
        -DBUILD_SHARED_LIBS=OFF \
        -DCMAKE_BUILD_TYPE=Release
-sed -i 's|lupdate @|lupdate|' redhat-linux-build/i18n/CMakeFiles/translations.dir/build.make
+sed -i 's|lupdate @|lupdate|' redhat-linux-build/build.ninja
 %cmake_build
 
 %install

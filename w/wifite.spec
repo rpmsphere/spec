@@ -30,7 +30,7 @@ python3 setup.py install --root %{buildroot} --prefix %{_prefix}
 %doc *.md
 %{python3_sitelib}/wifite*
 %{_datadir}/dict/wordlist-probable.txt
-%{_sbindir}/%{name}
+/usr/sbin/%{name}
 
 %changelog
 * Sun Dec 8 2024 Wei-Lun Chao <bluebat@member.fsf.org> - 2.7.0

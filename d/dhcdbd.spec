@@ -20,6 +20,7 @@ dhcdbd exists to :
 %setup -q
 
 %build
+export CFLAGS=-Wno-implicit-function-declaration
 make
 
 %install

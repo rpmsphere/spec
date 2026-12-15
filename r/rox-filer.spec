@@ -24,16 +24,16 @@ It is an attempt to bring some of the good features from RISC OS to Unix and Lin
 
 %prep
 %setup -q
-#%patch 0 -p1
+#patch 0 -p1
 sed -i 's|"%s/Messages", app_dir|"/usr/share/locale"|' ROX-Filer/src/i18n.c
 %patch 1 -p1
-#%%patch 2 -p1
+#patch 2 -p1
 %patch 3 -p1
-#%%patch 50 -p1
-#%%patch 51 -p1
+#patch 50 -p1
+#patch 51 -p1
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-Wl,--allow-multiple-definition
 %__mkdir ROX-Filer/build
 cd ROX-Filer/build
 ../src/configure --enable-rox 

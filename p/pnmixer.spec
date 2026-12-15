@@ -38,7 +38,7 @@ PNMixer is a fork of OBMixer with a number of additions. These include:
 %autosetup -p1 -S git_am
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

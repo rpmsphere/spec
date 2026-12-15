@@ -28,7 +28,7 @@ Header files and libraries for the package %{name}.
 sed -i 's| lib| %{_lib}|' lib/CMakeLists.txt
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

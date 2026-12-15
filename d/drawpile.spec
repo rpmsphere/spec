@@ -36,7 +36,7 @@ sed -i '29i #include <QPainterPath>' src/client/bundled/QtColorWidgets/color_whe
 sed -i 's|-Wall|-Wall -fpermissive|' CMakeLists.txt
 
 %build
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %cmake_build
 
 %install

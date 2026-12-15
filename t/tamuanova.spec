@@ -35,11 +35,11 @@ The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
 %prep
-%setup -n tamuanova-%version
+%setup -q -n tamuanova-%version
 
 %build 
 cp %{SOURCE1} CMakeLists.txt
-cmake -DCMAKE_INSTALL_PREFIX=%_prefix -Dlib=%_libdir
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=%_prefix -Dlib=%_libdir
 make
 
 %install

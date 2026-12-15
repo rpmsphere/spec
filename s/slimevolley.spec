@@ -25,7 +25,7 @@ sed -i -e 's|share/games|share|' -e 's|games|bin|' -e '42i m' CMakeLists.txt
 
 %build
 export LDFLAGS=-Wl,--allow-multiple-definition
-cmake . -DCMAKE_INSTALL_PREFIX=/usr
+cmake . -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 make
 
 %install

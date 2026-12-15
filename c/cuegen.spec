@@ -28,7 +28,7 @@ CUEgen is released under the GNU General Public License, see https://www.gnu.org
 cp %{SOURCE1} CMakeLists.txt
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

@@ -24,7 +24,8 @@ A cross-platform Apple IIgs emulator
 
 %build
 # We say no shared LIBS because they are only local to gsplus and not useful otherwise
-%cmake gsplus-master -DCMAKE_BUILD_TYPE:STRING=Release -DWITH_ATBRIDGE:BOOL=OFF -DWITH_HOST_FST:BOOL=ON -DWITH_RAWNET:BOOL=ON -DBUILD_SHARED_LIBS:BOOL=OFF
+export CFLAGS=-Wno-implicit-function-declaration LDFLAGS=-fPIE
+%cmake gsplus-master -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE:STRING=Release -DWITH_ATBRIDGE:BOOL=OFF -DWITH_HOST_FST:BOOL=ON -DWITH_RAWNET:BOOL=ON -DBUILD_SHARED_LIBS:BOOL=OFF
 %cmake_build
 
 # Create a desktop file

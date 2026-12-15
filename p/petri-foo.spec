@@ -14,7 +14,7 @@ BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: glib2-devel
 BuildRequires: gtk2-devel
-BuildRequires: jack-audio-connection-kit-devel
+BuildRequires: pipewire-jack-audio-connection-kit-devel
 BuildRequires: libgnomecanvas-devel
 BuildRequires: libsamplerate-devel
 BuildRequires: libsndfile-devel
@@ -75,8 +75,8 @@ done
 %__perl -p -i -e "s|Audio;AudioVideo;AudioVideoEditing;X-Jack;Midi;X-Alsa;|AudioVideo;Midi;|g" %{name}.desktop
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
-cmake . \
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-Wl,--allow-multiple-definition
+cmake . -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
    -DCMAKE_INSTALL_PREFIX:STRING=%{_prefix} \
    -DUpdateMime=0 \
    -DBuildForDebug=0 \

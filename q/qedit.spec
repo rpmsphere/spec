@@ -18,7 +18,7 @@ Can be plugged with aspell to provide automatic spell-checking.
 %setup -q
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX=/usr .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr .
 make %{?_smp_mflags}
 
 %install

@@ -17,7 +17,7 @@ sed -i '268i static void w_write(class context& context, std::ostream& out) {out
 sed -i '469i { U"..", w_write },' common/src/api/utils.cpp
 
 %build
-%{cmake}
+%{cmake} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %{cmake_build}
 
 %install

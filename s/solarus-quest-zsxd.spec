@@ -21,7 +21,7 @@ This is a parody of Mystery of Solarus DX.
 %setup -q -n %{_name}-dev
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX:PATH="%{_prefix}" .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX:PATH="%{_prefix}" .
 make %{?_smp_mflags}
 
 %install

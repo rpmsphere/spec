@@ -6,7 +6,7 @@ Group: System Environment/Daemons
 License: BSD/MIT/X
 URL: https://fspclient.sourceforge.net
 Source0: %{name}-%{version}.tar.bz2
-BuildRequires: glibc-devel python2-scons sed
+BuildRequires: glibc-devel python3-scons sed
 
 %description
 FSP client with FTP-like interface.
@@ -15,11 +15,13 @@ FSP client with FTP-like interface.
 %setup -q
 
 %build
+export CFLAGS=-Wno-incompatible-pointer-types
 scons prefix=%{buildroot}%_prefix \
       mandir=%{buildroot}%_mandir \
       docdir=%{buildroot}/not-used
 
 %install
+export CFLAGS=-Wno-incompatible-pointer-types
 scons prefix=%{buildroot}%_prefix \
       sysconfdir=%_sysconfdir \
       mandir=%{buildroot}%_mandir \

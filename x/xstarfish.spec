@@ -22,6 +22,7 @@ sed -i 's|png\.h|libpng12/png.h|' unix/makepng.c
 sed -i 's|-lpng|-lpng12|' Makefile
 
 %build
+export CFLAGS="-Wno-incompatible-pointer-types -Wno-implicit-function-declaration"
 make
 
 %install

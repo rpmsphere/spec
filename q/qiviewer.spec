@@ -18,7 +18,7 @@ BMP, GIF, JPG, JPEG, PNG, PBM, PGM, PPM, XBM, XPM.
 %setup -q -n %{name}-master
 
 %build
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %cmake_build
 
 %install

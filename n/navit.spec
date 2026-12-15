@@ -99,7 +99,7 @@ sed -i 's|gps_read(priv->gps);|gps_read(priv->gps,NULL,0);|' navit/vehicle/gpsd/
 export CFLAGS+=" -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
 export LDFLAGS=-Wl,--allow-multiple-definition
 #autoreconf -i
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DSAMPLE_MAP=n .
 #configure --disable-gui-clutter --enable-graphics-gd --disable-graphics-qt-qpainter
 %cmake_build 
 

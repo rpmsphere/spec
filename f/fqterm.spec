@@ -8,7 +8,7 @@ URL:            https://code.google.com/p/fqterm/
 Source0:        https://codeload.github.com/mytbk/fqterm/tar.gz/0.9.8.4#/%{name}-%{version}.tar.gz
 BuildRequires:  qt4-devel
 BuildRequires:  openssl-devel
-BuildRequires:  python2-devel
+BuildRequires:  python3-devel
 BuildRequires:  alsa-lib-devel
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
@@ -33,7 +33,7 @@ export CXXFLAGS="-fPIC -Wno-narrowing"
 export PATH=%{_qt4_bindir}:$PATH
 # enable BUILD_SHARED_LIBS will generate some shlibs that cannot be installed
 # by simply type 'make install'
-%cmake -DBUILD_SHARED_LIBS:BOOL=OFF 
+%cmake -DBUILD_SHARED_LIBS:BOOL=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

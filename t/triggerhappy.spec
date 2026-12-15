@@ -43,7 +43,7 @@ systemctl stop %{name}.service %{name}.socket
 
 %files
 %doc AUTHORS README COPYING triggerhappy.conf.examples
-%{_sbindir}/th*
+/usr/sbin/th*
 %{_mandir}/man1/th*
 %dir %{_udevrulesdir}
 /usr/lib/udev/rules.d/??-%{name}.rules

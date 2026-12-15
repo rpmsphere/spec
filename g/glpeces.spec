@@ -40,7 +40,7 @@ and others.
 sed -i -e 's|/\$(CURDIR)||' -e 's|share/games|share|' -e 's|/games|/bin|' CMakeLists.txt
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

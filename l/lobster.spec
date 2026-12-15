@@ -19,7 +19,7 @@ friendly and terse syntax, by doing most of the heavy lifting for you.
 
 %build
 cd dev
-cmake -DSDL_STATIC=FALSE -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=release .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DSDL_STATIC=FALSE -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=release .
 sed -i 's|SDL2-static|SDL2|' CMakeFiles/lobster.dir/link.txt
 make
 

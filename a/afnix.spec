@@ -20,6 +20,7 @@ of modules that are designed to be platform independent.
 sed -i 's|/opt/%{name}|%{buildroot}/usr|' cnf/bin/%{name}-setup
 sed -i '120i *) ccvers=11 ;;' cnf/bin/%{name}-vcomp
 sed -i 's|-Werror||' cnf/mak/*
+sed -i '24i #include <termios.h>' src/lib/plt/shl/ctrm.cxx
 
 %build
 make

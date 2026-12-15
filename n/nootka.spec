@@ -39,7 +39,7 @@ Czech, French, German, Polish and Russian translations
 sed -i 's|-std=|-Wno-narrowing -std=|' src/CMakeLists.txt
 
 %build
-%cmake -DJACK_LIBRARY=/usr/lib64/pipewire-0.3/jack/libjack.so
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DJACK_LIBRARY=/usr/lib64/pipewire-0.3/jack/libjack.so
 %cmake_build
 
 %install

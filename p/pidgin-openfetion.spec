@@ -22,7 +22,7 @@ sed -i 's|r->n = bnn;\tr->e = bne;\tr->d = NULL;|RSA_set0_key(r,bnn,bne,NULL);|'
 
 %build
 mkdir build ; cd build
-cmake -DCMAKE_INSTALL_PREFIX=/usr -DLIB_INSTALL_DIR=%{_libdir} -DCMAKE_BUILD_TYPE=release ..
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr -DLIB_INSTALL_DIR=%{_libdir} -DCMAKE_BUILD_TYPE=release ..
 make
 
 %install

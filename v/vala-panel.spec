@@ -67,7 +67,7 @@ sed -i '35,36d' vapi/gio-addons-2.0.vapi
 sed -i 's|monitor_unref|monitor_free|' applets/drawing/monitors/monitors.vala
 
 %build
-%cmake -DCMAKE_C_FLAGS="-fPIC -I/usr/include/harfbuzz" \
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_FLAGS="-Wno-implicit-function-declaration -fPIC -I/usr/include/harfbuzz" \
   -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
   -DGSETTINGS_COMPILE=OFF
 %cmake_build

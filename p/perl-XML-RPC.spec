@@ -29,8 +29,8 @@ make
 
 %files
 %doc README Changes
-%exclude %{_libdir}/perl5/perllocal.pod
-%{_libdir}/perl5/vendor_perl/auto/XML/RPC/.packlist
+%exclude /usr/lib64/perl5/perllocal.pod
+/usr/lib64/perl5/vendor_perl/auto/XML/RPC/.packlist
 %{_mandir}/man3/XML::RPC.3pm.gz
 %{_datadir}/perl5/vendor_perl/XML/RPC.pm
 

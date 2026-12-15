@@ -20,7 +20,7 @@ applications are possible too.
 %setup -q
 
 %build
-cmake -DCMAKE_BUILD_TYPE=release \
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=release \
         -DCMAKE_INSTALL_PREFIX=$RPM_BUILD_ROOT/usr -DHTML_INSTALL_DIR=$RPM_BUILD_ROOT/usr/share/doc/kde/HTML \
         -DCONFIG_INSTALL_DIR=$RPM_BUILD_ROOT/usr/share/kde4/config -DCMAKE_SKIP_RPATH=ON
 make -j 2

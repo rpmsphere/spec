@@ -53,24 +53,24 @@ using agg.
 
 %prep
 %setup -q -n agg-src
-#%patch 0 -p1 -b .depends
-%patch 1 -p1 -b .pkgconfig
-#%patch 2 -p0 -b .autotools
-#%patch 101 -p1
-#%patch 102 -p1
-#%patch 103 -p1
-#%patch 104 -p1
-#%patch 105 -p1
-#%patch 106 -p1
-#%patch 107 -p1
-#%patch 108 -p1
-#%patch 109 -p1
-#%patch 110 -p1
-#%patch 111 -p1
-#%patch 112 -p1
-#%patch 113 -p1
-#%patch 114 -p1
-#%patch 115 -p1
+#patch 0 -p1 -b .depends
+#patch 1 -p1 -b .pkgconfig
+#patch 2 -p0 -b .autotools
+#patch 101 -p1
+#patch 102 -p1
+#patch 103 -p1
+#patch 104 -p1
+#patch 105 -p1
+#patch 106 -p1
+#patch 107 -p1
+#patch 108 -p1
+#patch 109 -p1
+#patch 110 -p1
+#patch 111 -p1
+#patch 112 -p1
+#patch 113 -p1
+#patch 114 -p1
+#patch 115 -p1
 aclocal
 autoheader
 autoconf
@@ -80,6 +80,7 @@ sed -i '1378d' include/agg_renderer_outline_aa.h
 
 %build
 %configure --disable-gpc -disable-static -disable-examples
+sed -i 's|-Wall|-Wall -fpermissive|' */Makefile
 make
 
 %install

@@ -31,7 +31,7 @@ touch .craftyrc .crafty/book.bin .crafty/books.bin
 chmod 755 bitmaps
 chmod 644 bitmaps/*
 rm bitmaps/gifs.tar
-#%patch 0 -p1
+#patch 0 -p1
 %ifarch %ix86
 sed -i 's|INLINE64|INLINE32|' Makefile
 %else

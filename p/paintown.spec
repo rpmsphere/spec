@@ -53,14 +53,14 @@ Features
 %patch 0 -p1
 %patch 1 -p1
 find data/ -type f -exec chmod 0644 {} \;
-sed -i 's|-Wall|-Wall -fPIC -std=gnu++11|' CMakeLists.txt
+sed -i 's|-Wall|-Wall -fPIC -std=gnu++11 -Wno-incompatible-pointer-types|' CMakeLists.txt
 sed -i '/TestForPythonEmbed/d' src/paintown-engine/script/CMakeLists.txt
 sed -i '/error << /d' src/util/music-player.cpp
 
 %build
 LIBSUFFIX=$(echo "%{_lib}" | sed 's|^lib||')
 mkdir build; cd build
-cmake .. -DUSE_SDL=ON
+cmake .. -DUSE_SDL=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %make_build
 
 %install

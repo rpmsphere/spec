@@ -25,7 +25,7 @@ sed -i 's|__LINUX__|__linux__|' src/options.cpp
 
 %build
 export LDFLAGS="-lboost_system -lboost_program_options"
-cmake -DCMAKE_INSTALL_PREFIX=/usr .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr .
 make clcc clcc_doc
 
 %install

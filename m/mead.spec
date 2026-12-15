@@ -54,7 +54,7 @@ Header files and libraries for the package mead.
 
 %build
 %configure
-sed -i 's|-O2|-O2 -fPIC -fPIE|' Makefile */Makefile */Makefile.common */*/Makefile
+sed -i 's|-O2|-O2 -fPIC -fPIE -Wno-implicit-int -Wno-implicit-function-declaration|' Makefile */Makefile */Makefile.common */*/Makefile
 %{__make} %{?jobs:-j %jobs}
 
 %install
@@ -66,7 +66,7 @@ sed -i 's|-O2|-O2 -fPIC -fPIE|' Makefile */Makefile */Makefile.common */*/Makefi
 %{_bindir}/pair_interactions
 %{_bindir}/potential
 %{_bindir}/potscan
-%{_bindir}/redti
+#{_bindir}/redti
 %{_bindir}/sav-driver
 %{_bindir}/solinprot
 %{_bindir}/solvate

@@ -23,7 +23,7 @@ and indicators, Trading scripting, Backtester with optimizer functionality.
 sed -i '/ReqPostgreSqlVersion/d' libs/qt-psqldriver/CMakeLists.txt
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

@@ -41,7 +41,7 @@ make install DESTDIR=$RPM_BUILD_ROOT
 %{_libdir}/pkgconfig/*.pc
 %{_libdir}/vst/*.so
 %{_libdir}/clap/SpectMorph.clap
-%{_libdir}/lv2/spectmorph.lv2
+#{_libdir}/lv2/spectmorph.lv2
 %{_datadir}/applications/*.desktop
 %{_datadir}/pixmaps/*.png
 %{_datadir}/%{name}

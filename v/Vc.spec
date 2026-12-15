@@ -62,7 +62,7 @@ This package provides the Vc static library.
 %build
 #mkdir build
 #cd build
-%cmake ..\
+%cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DBUILD_TESTING=OFF
 %cmake_build

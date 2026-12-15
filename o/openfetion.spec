@@ -26,7 +26,7 @@ Protocol Version 4.
 %build
 export LDFLAGS=-Wl,--allow-multiple-definition
 mkdir build ; cd build
-cmake -DCMAKE_INSTALL_PREFIX=/usr -DLIB_INSTALL_DIR=%{_libdir} -DCMAKE_BUILD_TYPE=release .. -DWITH_NETWORKMANAGER=OFF
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr -DLIB_INSTALL_DIR=%{_libdir} -DCMAKE_BUILD_TYPE=release .. -DWITH_NETWORKMANAGER=OFF
 make
 
 %install

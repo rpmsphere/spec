@@ -14,7 +14,7 @@ BuildRequires:  help2man
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  libusb-compat-0.1-devel
 BuildRequires:  libappstream-glib
-BuildRequires:  python3-qt4
+#BuildRequires:  python3-qt4
 BuildRequires:  pkgconfig(libusb-1.0)
 BuildRequires:  python3-devel
 BuildRequires:  systemd-devel
@@ -30,7 +30,7 @@ Including commandline tool (razercfg) and QT GUI qrazercfg.
 sed -i 's|DESTINATION lib|DESTINATION lib${LIB_SUFFIX}|' librazer/CMakeLists.txt
 
 %build
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %cmake_build
 
 %install
@@ -46,7 +46,7 @@ help2man -N ./ui/razercfg > %{buildroot}%{_mandir}/man1/razercfg.1
 help2man -N -n "Use specific profiles per game" ./ui/razer-gamewrapper > \
 %{buildroot}%{_mandir}/man1/razer-gamewrapper.1
 #LD_LIBRARY_PATH=./librazer/ help2man -N ./razerd/razerd > \
-#%{buildroot}%{_mandir}/man1/razerd.1
+#{buildroot}%{_mandir}/man1/razerd.1
 # install appdata file
 install -Dpm 0644 %{SOURCE1} \
 %{buildroot}%{_datadir}/appdata/razercfg.appdata.xml
@@ -63,7 +63,7 @@ ctest -V %{?_smp_mflags}
 # By default, Fedora services are not enabled and started
 # Policy is to configure services with  Presets. But razerd
 # is quite useless for the user if not started...
-#%systemd_post razerd.service
+#systemd_post razerd.service
 systemctl enable razerd.service
 systemctl start razerd.service
 touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :

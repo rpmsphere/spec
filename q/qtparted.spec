@@ -18,25 +18,26 @@ QtParted is a graphical partition editor, similar to PartitionMagic(tm).
 
 %prep
 %setup -q
+sed -i 9,11d ts/CMakeLists.txt
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX=/usr -DQT_QMAKE_EXECUTABLE=qmake-qt4 .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr -DQT_QMAKE_EXECUTABLE=qmake-qt4 .
 %make_build
 
 %install
 %make_install
 # pam/kapabilities support
-mkdir -p %{buildroot}%{_sbindir}
-mv %buildroot%_bindir/* %buildroot%_sbindir
+#mkdir -p %{buildroot}%{_sbindir}
+#mv %buildroot%_bindir/* %buildroot%_sbindir
 mkdir -p %{buildroot}%{_bindir}
-ln -s consolehelper %{buildroot}%{_bindir}/qtparted
+#ln -s consolehelper %{buildroot}%{_bindir}/qtparted
 mkdir -p %{buildroot}%{_sysconfdir}/pam.d
 install -m 644 -D %{SOURCE10} %{buildroot}%{_sysconfdir}/pam.d/qtparted
 mkdir -p %{buildroot}%{_sysconfdir}/security/console.apps
 install -m 644 -D %{SOURCE11} %{buildroot}%{_sysconfdir}/security/console.apps/qtparted
 
 %files
-%{_sbindir}/qtparted*
+#{_sbindir}/qtparted*
 %{_bindir}/*
 %{_datadir}/applications/*
 %config(noreplace) %{_sysconfdir}/pam.d/*

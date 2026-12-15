@@ -10,7 +10,7 @@ Patch2: fontmatrix-0.9.99-rh893080-move-fonts-config-file.patch
 Patch3: fontmatrix-0.9.99-format-security-flag.patch
 Patch4: fontmatrix-0.9.99-adapt-to-icu-56.patch
 BuildRequires: qt5-qtbase-devel freetype-devel qt5-qtwebkit-devel
-BuildRequires: desktop-file-utils cmake python2-devel
+BuildRequires: desktop-file-utils cmake python3-devel
 BuildRequires: openssl-devel podofo-devel libicu-devel
 Requires:      fontforge
 
@@ -31,7 +31,7 @@ rm -f src/icons/application-fontmatrix-*-vectors.svg
 %build
 export CFLAGS="$RPM_OPT_FLAGS"
 export CXXFLAGS="$RPM_OPT_FLAGS"
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 #cmake -DWANT_HARFBUZZ:bool=true -DWANT_ICU:bool=true -DWANT_PYTHONQT:bool=true -DWANT_PODOFO:bool=true
 %cmake_build
 

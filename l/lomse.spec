@@ -35,10 +35,12 @@ Development files for the package lomse.
 
 %prep
 %setup -q -n lib%{name}-%{version}
+sed -i 's|-Wall|-Wall -fpermissive|' CMakeLists.txt
 
 %build
-cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=%{_prefix} -DLOMSE_BUILD_STATIC_LIB=ON \
+cmake -G "Unix Makefiles" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=%{_prefix} -DLOMSE_BUILD_STATIC_LIB=ON \
         -DCMAKE_BUILD_TYPE=Release -DFREETYPE_INCLUDE_DIRS=%{_includedir}/freetype2 .
+#sed -i 's|-Wall|-Wall -fpermissive|' Makefile
 make
 
 %install

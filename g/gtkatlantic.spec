@@ -1,3 +1,5 @@
+%undefine _debugsource_packages
+
 Summary:        Monopoly-like game client
 Name:           gtkatlantic
 Version:        0.4.2
@@ -19,7 +21,7 @@ and XML messages.
 %setup -q
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-Wl,--allow-multiple-definition
 %configure
 make
 

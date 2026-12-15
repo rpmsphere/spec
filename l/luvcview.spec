@@ -26,6 +26,7 @@ cp %SOURCE3 .
 %patch 0 -p0
 
 %build
+export CFLAGS=-Wno-implicit-function-declaration
 make
 
 %install

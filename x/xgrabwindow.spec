@@ -14,7 +14,7 @@ Get X properties of a given window.
 sed -i '28i #include <array>' src/AtomData.cpp
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX=/usr -DUSE_QT5=1 .
+cmake -DCMAKE_INSTALL_PREFIX=/usr -DUSE_QT5=1 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 make -j4
 
 %install

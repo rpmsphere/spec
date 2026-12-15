@@ -34,7 +34,8 @@ mkdir -pv build
 pushd build
 cmake -DCMAKE_INSTALL_PREFIX=%{_prefix} \
       -DLIB_INSTALL_DIR=%{_libdir} \
-        ..
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      ..
 make %{?_smp_mflags}
 
 %install

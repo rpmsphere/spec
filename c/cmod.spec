@@ -21,7 +21,7 @@ the java implmentation in Queens University Belfast.
 sed -i 's|cmakedefine|define|' src/config.h.in.cmake
 
 %build
-cmake .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %make_build
 
 %install

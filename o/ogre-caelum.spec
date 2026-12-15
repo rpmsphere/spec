@@ -48,7 +48,7 @@ So it contains pkgconfig-file, headers and some documentation.
 %patch 1 -p1
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

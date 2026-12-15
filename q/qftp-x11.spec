@@ -20,7 +20,7 @@ also offer the unsecure possibility to store connection password.
 %setup -q -n %{_name}-%{version}
 
 %build
-%cmake -DCMAKE_INSTALL_PREFIX=%{_prefix} -DUSE_QT5=1 .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=%{_prefix} -DUSE_QT5=1 .
 %cmake_build
 
 %install

@@ -24,7 +24,7 @@ The game of the Briscola (Italian card-game) with Qt4 graphics.
 %__sed -i '\|DESTINATION \"share/icons\"|s|share/icons|share/pixmaps|' CMakeLists.txt
 
 %build
-%cmake \
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
  -DCMAKE_INSTALL_PREFIX=%{_prefix} \
  -DLIB_SUFFIX=$(echo %_lib | cut -b4-) \
  -DCMAKE_BUILD_TYPE=Release \

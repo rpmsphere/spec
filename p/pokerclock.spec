@@ -37,7 +37,7 @@ Main features:
 %build
 mkdir -p build
 pushd build
-cmake -DCMAKE_INSTALL_PREFIX="%{_prefix}" -DCMAKE_VERBOSE_MAKEFILE=ON ..
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX="%{_prefix}" -DCMAKE_VERBOSE_MAKEFILE=ON ..
 %__make %{?jobs:-j%{jobs}}
 popd #build
 

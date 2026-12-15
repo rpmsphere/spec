@@ -37,11 +37,13 @@ o  It is still a small and simple program!
 %prep
 %setup -q
 sed -i '14i decl {\\#include <unistd.h>} {private global\n}\n' fteapot.fl
+sed -i '14i decl {\\#include <cstdlib>} {private global\n}\n' fteapot.fl
+sed -i 's|fltk_SHARED|fltk|' CMakeLists.txt
 
 %build
-export CFLAGS="%{optflags} -I/usr/include/tirpc"
+export CFLAGS="%{optflags} -I/usr/include/tirpc -Wno-implicit-function-declaration"
 export LDFLAGS="-ltirpc -lfltk_images"
-%cmake -DENABLE_HELP=OFF .
+%cmake -DENABLE_HELP=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

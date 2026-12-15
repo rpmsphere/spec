@@ -36,7 +36,7 @@ perl Build.PL --prefix %{buildroot}/usr
 %files
 %doc COPYING README
 %{_bindir}/xgamer
-%{_libdir}/perl5/*/auto/App/XGamer/.packlist
+/usr/lib64/perl5/*/auto/App/XGamer/.packlist
 %{_datadir}/applications/xgamer.desktop
 %{_datadir}/man/man1/xgamer.1.*
 %{_datadir}/pixmaps/xgamer.png

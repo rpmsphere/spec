@@ -51,8 +51,8 @@ make
 %{perl_vendorlib}/Encode
 %{perl_vendorlib}/Normalize
 %{_mandir}/*/*
-%exclude %{_libdir}/perl5/perllocal.pod
-%{_libdir}/perl5/vendor_perl/auto/MP3/Tag/.packlist
+%exclude /usr/lib64/perl5/perllocal.pod
+/usr/lib64/perl5/vendor_perl/auto/MP3/Tag/.packlist
 
 %changelog
 * Mon Aug 27 2018 Wei-Lun Chao <bluebat@member.fsf.org> - 1.13

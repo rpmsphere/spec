@@ -101,17 +101,15 @@ applications and libraries written in C.
 
 This package contains documentation in a devhelp HTML book.
 
-
 %prep
 %setup -q -n vala-%{version}
-
 
 %build
 %configure
 # Don't use rpath!
+sed -i 's|-Wall|-Wall -Wno-incompatible-pointer-types|' Makefile */Makefile
 sed -i 's|/lib /usr/lib|/lib /usr/lib /lib64 /usr/lib64|' libtool
 make %{?_smp_mflags}
-
 
 %install
 make install DESTDIR=$RPM_BUILD_ROOT
@@ -129,11 +127,6 @@ done
 # own this directory for third-party *.vapi files
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/vala/vapi
 rm $RPM_BUILD_ROOT%{_libdir}/libvala-%{api_ver}.la
-
-
-%check
-# make check
-
 
 %posttrans
 /sbin/ldconfig

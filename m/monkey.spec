@@ -22,9 +22,10 @@ Header files and development libraries of %{name}.
 
 %prep
 %setup -q
+sed -i 's|cmake_minimum_required(VERSION 2.8)|cmake_minimum_required(VERSION 3.5)|' CMakeLists.txt
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
+export CFLAGS=-Wno-int-conversion LDFLAGS=-Wl,--allow-multiple-definition
 ./configure     --default-port=80               \
                 --prefix=%{_prefix}             \
                 --sysconfdir=%{_sysconfdir}/monkey/     \
@@ -39,7 +40,7 @@ make
 %make_install
 
 %files
-%{_sbindir}/*
+/usr/sbin/*
 %{_sysconfdir}/monkey
 %{_mandir}/man1/*
 /var/www/html/monkey/*

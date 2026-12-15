@@ -62,7 +62,7 @@ answer changes, so does the equations it is used in.
 sed -i '8i using namespace std;' libqalculatenasc/QalculateNasc.cc
 
 %build
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_FLAGS="-Wno-implicit-function-declaration -fPIE" .
 %cmake_build
 
 %install

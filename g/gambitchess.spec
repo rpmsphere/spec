@@ -18,7 +18,7 @@ Gambit is a cross-platform chess game.
 %setup -q -n %{_name}-%{version}-src
  
 %build
-cmake -DCONFIG_GUPTA_ENGINE_DIRECTORY=%{_bindir} -DCONFIG_RESOURCE_PATH_PREFIX=%{_datadir}/%{name} .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCONFIG_GUPTA_ENGINE_DIRECTORY=%{_bindir} -DCONFIG_RESOURCE_PATH_PREFIX=%{_datadir}/%{name} .
 %make_build
 cd engine/gupta
 make release

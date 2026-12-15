@@ -73,7 +73,7 @@ This package contains static libraries and header files need for development.
 sed -i 's|-number|-number-sections|' docs/Makefile*
 
 %build
-export LDFLAGS=-lm
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-lm
 %configure \
    --disable-serv-inst \
    --disable-gtk \

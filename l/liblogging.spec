@@ -1,3 +1,5 @@
+%undefine _debugsource_packages
+
 Name: liblogging
 Version: 0.7.1
 Release: 4.1
@@ -56,6 +58,7 @@ Authors:
 dos2unix AUTHORS ChangeLog COPYING
 
 %build
+export CFLAGS="-Wno-implicit-int -Wno-implicit-function-declaration" LDFLAGS=-fPIE
 %configure --disable-static
 %{__make}
 

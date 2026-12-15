@@ -32,7 +32,6 @@ Une interface graphique est disponible dans le package afick-gui.
 
 %prep
 %setup -q
-#%patch
 perl Makefile.pl Makefile_sys.in
 
 %install

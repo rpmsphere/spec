@@ -31,9 +31,16 @@ based on the Solarus engine.
 
 %prep
 %setup -q -n %{name}-v%{version}
+sed -i '1i #include <cstdint>' src/audio/ItDecoder.cpp
+sed -i '12i #define GLM_ENABLE_EXPERIMENTAL' src/graphics/glrenderer/GlRenderer.cpp
+sed -i '32i #define GLM_ENABLE_EXPERIMENTAL' src/graphics/glrenderer/GlShader.cpp
+sed -i '6i #define GLM_ENABLE_EXPERIMENTAL' src/graphics/glrenderer/GlTexture.cpp
+sed -i '33i #define GLM_ENABLE_EXPERIMENTAL' src/graphics/sdlrenderer/SDLShader.cpp
+sed -i '32i #define GLM_ENABLE_EXPERIMENTAL' src/graphics/sdlrenderer/SDLShader.cpp
+sed -i '30i #define GLM_ENABLE_EXPERIMENTAL' src/graphics/Shader.cpp
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX:PATH="%{_prefix}" -DCMAKE_BUILD_TYPE=Release -DLUA_INCLUDE_DIR=/usr/include/lua-5.1 .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX:PATH="%{_prefix}" -DCMAKE_BUILD_TYPE=Release -DLUA_INCLUDE_DIR=/usr/include/lua-5.1 .
 make -j1
 
 %install

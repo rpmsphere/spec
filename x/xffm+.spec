@@ -24,7 +24,7 @@ sed -i 's|/usr/local|/usr|' CMakeLists.txt
 #sed -i 's|LOCALE_INSTALL_DIR "|LOCALE_INSTALL_DIR "%{buildroot}|' cmake/msgfmt.cmake
 
 %build
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

@@ -21,7 +21,7 @@ alpha stage and may or may not work on your system.
 #export CC=/usr/bin/gcc-4.3
 #export CXX=/usr/bin/g++-4.3
 CFLAGS="$RPM_OPT_FLAGS -Wno-format-security" CXXFLAGS="$RPM_OPT_FLAGS -Wno-format-security" \
-cmake ${PWD} -DCMAKE_INSTALL_PREFIX=$RPM_BUILD_ROOT/%{_prefix} -DINSTALL_BIN=$RPM_BUILD_ROOT/%{_prefix}/bin -DINSTALL_DATA=$RPM_BUILD_ROOT/%{_prefix}/share/qavimator -DINSTALL_DATA_PATH=%{_prefix}/share/qavimator -DPREFIX=%{_prefix}
+cmake ${PWD} -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=$RPM_BUILD_ROOT/%{_prefix} -DINSTALL_BIN=$RPM_BUILD_ROOT/%{_prefix}/bin -DINSTALL_DATA=$RPM_BUILD_ROOT/%{_prefix}/share/qavimator -DINSTALL_DATA_PATH=%{_prefix}/share/qavimator -DPREFIX=%{_prefix}
 
 %install
 rm -rf $RPM_BUILD_ROOT

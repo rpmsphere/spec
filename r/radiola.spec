@@ -16,12 +16,12 @@ Please download any *.pls (e.g. https://somafm.com/play/groovesalad130),
 put it to ~/.config/radiola/playlist.pls, run radiola and select any channel.
 
 %prep
-%setup -n trunk-%{version}
+%setup -q -n trunk-%{version}
 
 %build
 mkdir build
 cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=release
+cmake .. -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=release
 %{__make} %{?jobs:-j%jobs}
 
 %install

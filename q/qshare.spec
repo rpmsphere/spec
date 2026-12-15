@@ -9,8 +9,8 @@ BuildRequires:  cmake
 BuildRequires:  libpng-devel
 BuildRequires:  gcc-c++ libxml2-devel
 BuildRequires:  qt4-devel >= 4.5.0
-BuildRequires:  qt-webkit-devel
-BuildRequires:  avahi-compat-howl-devel
+#BuildRequires:  qt-webkit-devel
+#BuildRequires:  avahi-compat-howl-devel
 BuildRequires:  avahi-compat-libdns_sd-devel
 Requires:       avahi
 
@@ -28,7 +28,7 @@ computers of the network with very little network/CPU overload.
 %setup -q
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

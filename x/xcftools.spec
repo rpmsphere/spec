@@ -1,3 +1,5 @@
+%undefine _debugsource_packages
+
 Summary: Command-line tools for extracting data for XCF files
 Name: xcftools
 Version: 1.0.8.20130212
@@ -21,7 +23,8 @@ sed -i -e 's|png_voidp_NULL|NULL|' -e 's|png_error_ptr_NULL|NULL|' src/xcf2png.c
 rename 10 1 *.10
 
 %build
-cmake .
+export CFLAGS="-Wno-implicit-function-declaration -fPIE"
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 make
 
 %install

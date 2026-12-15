@@ -1,3 +1,4 @@
+%undefine _debugsource_packages
 %define tarball xf-video-udlfb
 %define moduledir %{_libdir}/xorg/modules
 
@@ -24,6 +25,7 @@ Xorg X11 DisplayLink USB video driver.
 %patch 0 -p1
 
 %build
+export CFLAGS="-Wno-int-conversion -Wno-implicit-int -Wno-implicit-function-declaration -Wno-incompatible-pointer-types"
 %configure --disable-static --with-xorg-module-dir=%{moduledir}
 %{__make}
 

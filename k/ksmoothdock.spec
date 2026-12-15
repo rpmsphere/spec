@@ -54,7 +54,7 @@ sed -i 's|-Werror||' src/CMakeLists.txt
 
 %build
 cd src
-%cmake .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
 %cmake_build
 
 %install

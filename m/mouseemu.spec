@@ -27,7 +27,7 @@ available (like for example on iBooks, pBooks, and macBooks).
 
 %prep
 %setup -q -n %{name}
-#%patch 1 -p1
+#patch 1 -p1
 %patch 2 -p1
 %patch 3 -p1
 %patch 4 -p1

@@ -37,7 +37,7 @@ sed -i 's|_mm_pause()|__asm__ __volatile__ ("rep; nop")|' src/utils/threadpool.c
 sed -i '13,15d' CMakeLists.txt
 
 %build
-cmake . -DCMAKE_INSTALL_PREFIX=/usr
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr .
 make
 
 %install

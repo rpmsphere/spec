@@ -28,7 +28,7 @@ The %{name}-devel package includes the header files for the googlepinyin package
 %build
 mkdir -p %{_target_platform}
 pushd %{_target_platform}
-cmake ../ -DCMAKE_INSTALL_PREFIX=%{_prefix} -DLIB_INSTALL_DIR=%{_libdir}
+cmake ../ -DCMAKE_INSTALL_PREFIX=%{_prefix} -DLIB_INSTALL_DIR=%{_libdir} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 popd
  
 make %{?_smp_mflags} -C %{_target_platform}

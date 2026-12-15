@@ -37,6 +37,7 @@ This package contains static libraries and header files need for development.
 %setup -q
 
 %build
+export CFLAGS="-Wno-implicit-int -Wno-implicit-function-declaration -Wno-incompatible-pointer-types"
 %configure
 make LD=gcc CFLAGS="%{optflags} -fpic -fPIC -shared"
 

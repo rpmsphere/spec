@@ -36,7 +36,7 @@ You need this package to build twin applications.
 %setup -q
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
+export CFLAGS=-Wno-incompatible-pointer-types LDFLAGS=-Wl,--allow-multiple-definition
 %configure \
         --enable--shlibs=yes \
         --enable--modules=yes \

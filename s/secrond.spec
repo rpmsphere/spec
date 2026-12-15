@@ -35,7 +35,7 @@ install -m 644 misc/schedule $RPM_BUILD_ROOT/etc/secrond
 
 %files
 %doc AUTHORS ChangeLog COPYING INSTALL NEWS README
-%{_sbindir}/%{name}
+/usr/sbin/%{name}
 %{_sysconfdir}/init.d/%{name}
 %{_sysconfdir}/%{name}
 

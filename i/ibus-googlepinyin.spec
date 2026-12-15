@@ -19,7 +19,7 @@ Google pinyin for ibus.
 %build
 mkdir build
 pushd build
-cmake ../ -DCMAKE_INSTALL_PREFIX=%{_prefix}
+cmake ../ -DCMAKE_INSTALL_PREFIX=%{_prefix} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 popd
  
 make %{?_smp_mflags} -C build
@@ -28,7 +28,7 @@ make %{?_smp_mflags} -C build
 rm -rf %{buildroot}
 make install/fast -C build DESTDIR=%{buildroot}
 
-sed -i 's|/usr/bin/python$|/usr/bin/python2|' %{buildroot}%{_datadir}/%{name}/main.py
+sed -i 's|/usr/bin/python$|/usr/bin/python3|' %{buildroot}%{_datadir}/%{name}/main.py
 
 %files
 %{_datadir}/ibus/component/*

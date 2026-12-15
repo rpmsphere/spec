@@ -32,7 +32,7 @@ Uses gtk+ and gettext.
 %build
 export LDFLAGS="-Wl,--allow-multiple-definition -lX11"
 %configure
-make %{?_smp_mflags} CFLAGS+=-Wno-format-security
+make %{?_smp_mflags} CFLAGS+="-Wno-format-security -Wno-incompatible-pointer-types"
 
 %install
 make install DESTDIR=%{buildroot}

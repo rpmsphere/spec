@@ -78,7 +78,7 @@ Authors:
 %setup -q
 
 %build
-export LDFLAGS=-Wl,--allow-multiple-definition
+export CFLAGS=-Wno-implicit-function-declaration LDFLAGS=-Wl,--allow-multiple-definition
 ./autogen.sh
 %configure  --enable-gtk-doc --disable-static
 make %{?jobs:-j%jobs}  

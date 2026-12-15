@@ -25,6 +25,7 @@ can e.g. be used to create plots of the results.
 %prep
 %setup -q
 #sed -i 's|sys/sysctl.h|linux/sysctl.h|' src/cpustatus.cc
+sed -i 's|CMAKE_MINIMUM_REQUIRED(VERSION 3.0.2)|CMAKE_MINIMUM_REQUIRED(VERSION 3.5)|' CMakeLists.txt
 
 %build
 ./autogen.sh

@@ -21,6 +21,7 @@ swap and memory.
 %patch 0 -p1
 
 %build
+export CFLAGS=-Wno-incompatible-pointer-types
 %configure
 make
 

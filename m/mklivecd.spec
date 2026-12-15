@@ -99,11 +99,7 @@ EOF
 
 %files
 %doc AUTHORS COPYING CHANGELOG FAQ README README.BOOTCODES README.USB TODO
-%{_sbindir}/mklivecd
-%{_sbindir}/hwdetect
-%{_sbindir}/liveusb
-%{_sbindir}/mkchgsloop
-%{_sbindir}/mkremaster
+/usr/sbin/*
 %dir %{_datadir}/mklivecd
 %{_datadir}/mklivecd/linuxrc
 %{_datadir}/mklivecd/halt.local

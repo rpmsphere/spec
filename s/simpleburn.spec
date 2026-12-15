@@ -20,12 +20,13 @@ SimpleBurn is a basic burning application for CDs and DVDs.
 
 %prep
 %setup -q
+sed -i 's|-std=c99|-std=c99 -fPIC -lm|' src/CMakeLists.txt
 
 %build
-%cmake \
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DDETECTION=UDEV \
         -DBURNING=CDRTOOLS .
-sed -i 's|-std=c99|-std=c99 -fPIC -lm|' `find . -name *.make`
+
 %cmake_build
 
 %install

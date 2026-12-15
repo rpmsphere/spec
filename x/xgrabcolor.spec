@@ -13,7 +13,7 @@ Basic color picker.
 %setup -q
 
 %build
-cmake -DCMAKE_INSTALL_PREFIX=/usr -DUSE_QT5=1 .
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/usr -DUSE_QT5=1 .
 make -j4
 
 %install

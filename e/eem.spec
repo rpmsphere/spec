@@ -22,6 +22,7 @@ rm -f data/edjes/default.edj
 sed -i 's|-lm|-lm -leina|' Makefile
 
 %build
+export CFLAGS="-Wno-incompatible-pointer-types -Wno-return-mismatch"
 %__make
 
 %install

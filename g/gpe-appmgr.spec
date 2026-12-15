@@ -24,6 +24,7 @@ sed -i '/render.h/d' *.c
 sed -i 's/-lXsettings-client/-Wl,--allow-multiple-definition -lX11 -lXsettings-client/' Makefile
 
 %build
+export CFLAGS="-Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
 %__make
 
 %install

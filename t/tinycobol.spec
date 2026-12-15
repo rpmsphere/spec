@@ -30,15 +30,15 @@ sed -i 's|db46|libdb|' configure
 %build
 export LDFLAGS=-Wl,--allow-multiple-definition
 %configure
-sed -i 's|^INCLUDES=|INCLUDES= -fPIC |' `find . -name Makefile`
+sed -i 's|^INCLUDES=|INCLUDES= -std=gnu90 -fPIC -Wno-implicit-function-declaration |' `find . -name Makefile`
 make
 
 %install
 make install DESTDIR=$RPM_BUILD_ROOT mandir=%{_mandir}/man1 tcob_docdir=%{_docdir}/htcobol-%{version} lib_dir=%{_libdir}
 
 %files
-%{_bindir}/*
-%{_libdir}/libhtcobol.*
+/usr/bin/*
+/usr/lib64/libhtcobol.*
 %{_datadir}/htcobol
 %{_datadir}/doc/htcobol-%{version}
 %{_datadir}/man/man1/*.1.*

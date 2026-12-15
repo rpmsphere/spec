@@ -26,7 +26,8 @@ Libraries and header files for %{name}.
 %setup -q
 
 %build
-%cmake
+export CFLAGS="-Wno-unterminated-string-initialization -Wno-maybe-uninitialized" LDFLAGS="-fPIE -fPIC"
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake_build
 
 %install

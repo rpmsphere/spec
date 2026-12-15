@@ -20,14 +20,14 @@ WHDD is a diagnostic and recovery tool for block devices
 %setup -q
 
 %build
-%cmake -DCFLAGS=-fPIC -DDIALOG_INCLUDE_DIR=/usr/include/dialog
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCFLAGS=-fPIC -DDIALOG_INCLUDE_DIR=/usr/include/dialog
 %cmake_build
 
 %install
 %cmake_install
 
 %files
-%{_sbindir}/*
+/usr/sbin/%{name}
 
 %changelog
 * Tue Aug 02 2016 Wei-Lun Chao <bluebat@member.fsf.org> - 2.2

@@ -18,7 +18,7 @@ EasyPaint is a simple graphics painting program.
 %build
 mkdir build
 pushd build
-cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=release
+cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 make
 popd
 

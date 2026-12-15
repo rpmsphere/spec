@@ -26,7 +26,7 @@ sed -i '17i #include <QPainterPath>' src/sync/WizAvatarHost.cpp
 #cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-Wno-narrowing .
 #sed -i 's|CXXFLAGS =|CXXFLAGS = -Wno-narrowing|' lib/cryptopp/GNUmakefile
 #sed -i 's|isystem |I|' `find . -name flags.make`
-%cmake -DCMAKE_BUILD_TYPE=Release .
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release .
 %cmake_build
 
 %install

@@ -38,7 +38,7 @@ console.
 
 %build
 %configure
-sed -i 's|-Werror=format-security||' Makefile
+sed -i 's|-Werror=format-security|-Wno-incompatible-pointer-types|' Makefile
 %make_build
 
 %install
